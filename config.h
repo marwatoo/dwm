@@ -189,6 +189,9 @@ static const char 				*scratchpad5cmd[] 		= { "st", "-t", scratchpad5name, "-g",
 static const char 				scratchpad6name[] 		= "Emoji";
 static const char 				*scratchpad6cmd[] 		= { "st", "-t", scratchpad6name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/emoji_tui.py", NULL };
 
+static const char 				scratchpad7name[] 		= "KDECONNECT";
+static const char 				*scratchpad7cmd[] 		= { "st", "-t", scratchpad7name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/kdc.py", NULL };
+
 /* all scratchpads: window title to match + command that launches it */
 static const Scratchpad 		scratchpads[] 			= {
 														{ scratchpadname,  scratchpadcmd  },
@@ -197,6 +200,7 @@ static const Scratchpad 		scratchpads[] 			= {
 														{ scratchpad4name, scratchpad4cmd },
 														{ scratchpad5name, scratchpad5cmd },
 														{ scratchpad6name, scratchpad6cmd },
+														{ scratchpad7name, scratchpad7cmd },
 };
 
 /* Window rules*/
@@ -357,6 +361,7 @@ static const Key 				keys[] 					= {
 	{ MODKEY,             			XK_b,      spawn,          	SHCMD("st -c MGlow -e glow ~/MEGA/Marwa/") },
 	{ MODKEY|ShiftMask,             XK_b,      spawn,          	SHCMD("obsidian") },
 	{ MODKEY|ControlMask,           XK_z,      togglescratch,   {.v = scratchpad6cmd } },
+	{ MODKEY|ControlMask,           XK_i,      togglescratch,   {.v = scratchpad7cmd } },
 	{ MODKEY|ControlMask,           XK_o,      togglescratch,   {.v = scratchpad5cmd } },
 	{ MODKEY,             			XK_v,      spawn,          	SHCMD("~/.config/dwm/yt.sh") },
 	{ MODKEY|ShiftMask,             XK_v,      spawn,          	SHCMD("pavucontrol-qt") },
