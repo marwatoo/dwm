@@ -291,7 +291,7 @@ static const Key 				keys[] 					= {
 	{ MODKEY,             			XK_Return, spawn,          	{.v = termcmd } },
 	{ MODKEY|ControlMask,           XK_Return, togglescratch,   {.v = scratchpadcmd } },
 	{ MODKEY|ControlMask,           XK_a,  	   togglescratch,   {.v = scratchpad2cmd } },
-	{ MODKEY,           			XK_c,  	   togglescratch,   {.v = scratchpad8cmd } },
+	{ MODKEY|ControlMask,           XK_c,  	   togglescratch,   {.v = scratchpad8cmd } },
 	{ MODKEY|ShiftMask,             XK_Return, spawn,          	{.v = termcmd2 } },
 	{ MODKEY|Mod1Mask,             	XK_Return, spawn,          	{.v = termcmd3 } },
 	{ MODKEY, 			            XK_r,      togglebar,      	{0} },
