@@ -104,7 +104,7 @@ static const char 				*colors[][3] 			= {
 
 static const char *const 		autostart[] 			= {
 
-	"/bin/sh", "-c", "\"$HOME/.config/dwm/start.sh\"", NULL,
+	"/bin/sh", "-c", "\"$HOME/.config/dwm/startclassic.sh\"", NULL,
     NULL
 	
 };
@@ -175,22 +175,25 @@ static const char 				*scratchpadcmd[] 		= { "st", "-t", scratchpadname, "-g", "
 
 /* scratchpads */
 static const char 				scratchpad2name[] 		= "Hotkeys";
-static const char 				*scratchpad2cmd[] 		= { "st", "-t", scratchpad2name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/hotkeys/hotkeys.py", NULL };
+static const char 				*scratchpad2cmd[] 		= { "st", "-t", scratchpad2name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/tuitray/hotkeys.py", NULL };
 
 static const char 				scratchpad3name[] 		= "Files";
 static const char 				*scratchpad3cmd[] 		= { "st", "-t", scratchpad3name, "-g", "120x34", "-e", "spf", NULL };
 
 static const char 				scratchpad4name[] 		= "Browsers";
-static const char 				*scratchpad4cmd[] 		= { "st", "-t", scratchpad4name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/browsers.py", NULL };
+static const char 				*scratchpad4cmd[] 		= { "st", "-t", scratchpad4name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/tuitray/browsers.py", NULL };
 
 static const char 				scratchpad5name[] 		= "Bluetooth";
-static const char 				*scratchpad5cmd[] 		= { "st", "-t", scratchpad5name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/btui.py", NULL };
+static const char 				*scratchpad5cmd[] 		= { "st", "-t", scratchpad5name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/tuitray/btui.py", NULL };
 
 static const char 				scratchpad6name[] 		= "Emoji";
-static const char 				*scratchpad6cmd[] 		= { "st", "-t", scratchpad6name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/emoji_tui.py", NULL };
+static const char 				*scratchpad6cmd[] 		= { "st", "-t", scratchpad6name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/tuitray/emoji_tui.py", NULL };
 
 static const char 				scratchpad7name[] 		= "KDECONNECT";
-static const char 				*scratchpad7cmd[] 		= { "st", "-t", scratchpad7name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/kdc.py", NULL };
+static const char 				*scratchpad7cmd[] 		= { "st", "-t", scratchpad7name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/tuitray/kdc.py", NULL };
+
+static const char 				scratchpad8name[] 		= "CLIPBOARD";
+static const char 				*scratchpad8cmd[] 		= { "st", "-t", scratchpad8name, "-g", "120x34", "-e", "/home/marwa/.config/dwm/tuitray/cbtui.py", NULL };
 
 /* all scratchpads: window title to match + command that launches it */
 static const Scratchpad 		scratchpads[] 			= {
@@ -201,6 +204,7 @@ static const Scratchpad 		scratchpads[] 			= {
 														{ scratchpad5name, scratchpad5cmd },
 														{ scratchpad6name, scratchpad6cmd },
 														{ scratchpad7name, scratchpad7cmd },
+														{ scratchpad8name, scratchpad8cmd },
 };
 
 /* Window rules*/
@@ -287,6 +291,7 @@ static const Key 				keys[] 					= {
 	{ MODKEY,             			XK_Return, spawn,          	{.v = termcmd } },
 	{ MODKEY|ControlMask,           XK_Return, togglescratch,   {.v = scratchpadcmd } },
 	{ MODKEY|ControlMask,           XK_a,  	   togglescratch,   {.v = scratchpad2cmd } },
+	{ MODKEY,           			XK_c,  	   togglescratch,   {.v = scratchpad8cmd } },
 	{ MODKEY|ShiftMask,             XK_Return, spawn,          	{.v = termcmd2 } },
 	{ MODKEY|Mod1Mask,             	XK_Return, spawn,          	{.v = termcmd3 } },
 	{ MODKEY, 			            XK_r,      togglebar,      	{0} },
@@ -348,29 +353,29 @@ static const Key 				keys[] 					= {
     { ShiftMask,           			XK_F9,      tag,        	{.ui = 1 << 8} },
 	{ ShiftMask,           			XK_F10,     tag,        	{.ui = 1 << 9} },
 
-    { MODKEY|ShiftMask,             XK_r,      spawn,          	SHCMD("~/.config/dwm/gamma.sh") },
+    { MODKEY|ShiftMask,             XK_r,      spawn,          	SHCMD("~/.config/dwm/scripts/gamma.sh") },
 	{ MODKEY,             			XK_l,      spawn,          	SHCMD("~/.config/rofi/powermenu/type-2/powermenu.sh") },
 	{ MODKEY,             			XK_q,      spawn,          	SHCMD("~/.config/rofi/launchers/type-1/launcher.sh") },
 	{ MODKEY,             			XK_w,      spawn,          	SHCMD("brave-origin") },
 	{ MODKEY|ControlMask,       	XK_w,      togglescratch,   {.v = scratchpad4cmd } },
-	{ MODKEY,             			XK_e,      spawn,          	SHCMD("~/.config/dwm/files.sh") },
+	{ MODKEY,             			XK_e,      spawn,          	SHCMD("~/.config/dwm/scripts/files.sh") },
 	{ MODKEY|ShiftMask,             XK_e,      spawn,          	SHCMD("thunar ~") },
 	{ MODKEY|ControlMask,           XK_e,      togglescratch,   {.v = scratchpad3cmd } },
-	{ MODKEY,             			XK_y,      spawn,          	SHCMD("~/.config/dwm/switch.sh") },
-	{ MODKEY|ShiftMask,             XK_y,      spawn,          	SHCMD("~/.config/dwm/killbar.sh") },
+	{ MODKEY,             			XK_y,      spawn,          	SHCMD("~/.config/dwm/scripts/switch.sh") },
+	{ MODKEY|ShiftMask,             XK_y,      spawn,          	SHCMD("~/.config/dwm/scripts/killbar.sh") },
 	{ MODKEY,             			XK_b,      spawn,          	SHCMD("st -c MGlow -e glow ~/MEGA/Marwa/") },
 	{ MODKEY|ShiftMask,             XK_b,      spawn,          	SHCMD("obsidian") },
 	{ MODKEY|ControlMask,           XK_z,      togglescratch,   {.v = scratchpad6cmd } },
 	{ MODKEY|ControlMask,           XK_i,      togglescratch,   {.v = scratchpad7cmd } },
 	{ MODKEY|ControlMask,           XK_o,      togglescratch,   {.v = scratchpad5cmd } },
-	{ MODKEY,             			XK_v,      spawn,          	SHCMD("~/.config/dwm/yt.sh") },
-	{ MODKEY|ShiftMask,             XK_v,      spawn,          	SHCMD("pavucontrol-qt") },
-	{ MODKEY,             			XK_x,      spawn,          	SHCMD("~/.config/dwm/nvim.sh") },
+	{ MODKEY,             			XK_v,      spawn,          	SHCMD("~/.config/dwm/scripts/scryt.sh") },
+	{ MODKEY|ShiftMask,             XK_v,      spawn,          	SHCMD("pavucontrol") },
+	{ MODKEY,             			XK_x,      spawn,          	SHCMD("~/.config/dwm/scripts/nvim.sh") },
 	{ MODKEY|ControlMask,           XK_x,      spawn,          	SHCMD("xed") },
-	{ MODKEY|ShiftMask,             XK_x, 	   spawn,          	SHCMD("~/.config/dwm/edit.sh") },
+	{ MODKEY|ShiftMask,             XK_x, 	   spawn,          	SHCMD("~/.config/dwm/scripts/sedit.sh") },
 	{ MODKEY,             			XK_u,      spawn,          	SHCMD("code --password-store=gnome-libsecret") },
-	{ MODKEY,             			XK_n,      spawn,          	SHCMD("~/.config/dwm/ocr.sh") },
-	{ MODKEY|ShiftMask,             XK_u, 	   spawn,          	SHCMD("~/.config/dwm/cal.sh") },
+	{ MODKEY,             			XK_n,      spawn,          	SHCMD("~/.config/dwm/scripts/ocr.sh") },
+	{ MODKEY|ShiftMask,             XK_u, 	   spawn,          	SHCMD("~/.config/dwm/scripts/cal.sh") },
 	
 	{ 0,			XF86XK_AudioLowerVolume,   spawn,			SHCMD("pactl set-sink-volume @DEFAULT_SINK@ -5%") },
 	{ 0,			XF86XK_AudioRaiseVolume,   spawn, 			SHCMD("pactl set-sink-volume @DEFAULT_SINK@ +5%") },
